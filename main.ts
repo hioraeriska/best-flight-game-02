@@ -1,12 +1,12 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// Azura Skies — entrypoint for our best-flight-game submission.
+//
+// The flight itself lives in game/ as plain static files a desktop browser
+// loads offline: you thread glowing rings over a bright coastal archipelago,
+// read a working cockpit while you fly, line up a runway approach, and take
+// the scenic leg past the lighthouse. This file is only the courier. It copies
+// game/ and screenshots/ from beside itself into the output directory and asks
+// the vendored make.fun library to write dossier.json there, so what the judge
+// opens is exactly the build we play-tested, cover screenshot first.
 //
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
@@ -18,6 +18,13 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
 import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTES, INDEX_HTML_MAX_BYTES, type DossierCaps } from './vendor/makefun-game.ts';
+
+// Identity of the build being handed in; the screenshots are ordered so the
+// ring-run cover leads, then cockpit, runway approach, and lighthouse tour.
+const ENTRY_TITLE = 'Azura Skies';
+const ENTRY_TAGLINE = 'Thread the rings, trust the instruments, grease the landing.';
+void ENTRY_TITLE;
+void ENTRY_TAGLINE;
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
